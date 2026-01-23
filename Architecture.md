@@ -53,6 +53,8 @@ This is an **educational example project** demonstrating how to build a cost-eff
 
 ## System Architecture Diagram
 
+<img width="800" height="450" alt="AGNTCY Multi-Agent Customer Service Platform - Project Phase 5 Cloud Architecture - Title Slide" src="https://github.com/user-attachments/assets/f7a518c8-e421-4332-9e6a-d0ca0b128189"/>
+
 ### High-Level Architecture (Phase 4-5 Production)
 
 ```
