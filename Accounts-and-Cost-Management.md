@@ -349,26 +349,96 @@ Total: ~$0.90/day = ~$27/month
 
 ### 4. Third-Party API Accounts
 
-#### Shopify Partner Account
+#### Shopify Partner Account with API Access
 
 | Attribute | Value |
 |-----------|-------|
 | **Type** | Partner Program (Free) |
-| **Purpose** | Order, product, inventory APIs |
+| **Purpose** | Order, product, inventory, customer APIs |
 | **Monthly Cost** | $0 |
 | **Setup URL** | [shopify.com/partners](https://www.shopify.com/partners) |
+| **License** | [Shopify API License and Terms of Use](https://www.shopify.com/legal/api-terms) |
 
-**Included:**
-- Development Store (unlimited products, orders)
+**What's Included (Free):**
+- Unlimited Development Stores (for building, testing, demos)
 - Admin API access (REST and GraphQL)
-- Webhook subscriptions (orders, inventory, customers)
+- Storefront API access (customer-facing queries)
+- Webhook subscriptions (orders, inventory, customers, fulfillments)
+- Partner Dashboard for app and store management
+- Revenue share exemption on first $1M lifetime revenue (as of Jan 2025)
+
+**API Access Details:**
+
+| API | Access Level | Rate Limits | Authentication |
+|-----|--------------|-------------|----------------|
+| **Admin API (GraphQL)** | Full | 1,000 cost points/min | OAuth 2.0 or Access Token |
+| **Admin API (REST)** | Full | 40 requests/sec (2 req/sec leaky bucket) | API Key + Password or Access Token |
+| **Storefront API** | Public | 1,000 requests/min | Storefront Access Token |
+| **Partner API** | Partner-level | 4 requests/sec | Partner API token |
+
+**Required API Scopes for This Project:**
+
+| Scope | Purpose | Agent Using It |
+|-------|---------|----------------|
+| `read_orders` | Retrieve order status, history | Response Generation |
+| `read_products` | Product catalog queries | Knowledge Retrieval |
+| `read_customers` | Customer lookup | Response Generation |
+| `read_inventory` | Stock availability | Knowledge Retrieval |
+| `write_orders` (optional) | Order modifications | Escalation (if automated) |
+
+**Credential Types:**
+
+| Credential | Use Case | Storage Location |
+|------------|----------|------------------|
+| **API Key** | Admin API (private apps) | Azure Key Vault |
+| **API Secret Key** | Admin API authentication | Azure Key Vault |
+| **Access Token** | Custom app OAuth flow | Azure Key Vault |
+| **Storefront Access Token** | Public API queries | Can be in config (public) |
+| **Webhook Secret** | Verify webhook signatures | Azure Key Vault |
 
 **Setup Requirements:**
-- [ ] Create Partner account
-- [ ] Create Development Store
-- [ ] Generate API credentials
-- [ ] Store credentials in Azure Key Vault
-- [ ] Configure webhooks for event-driven architecture
+- [ ] Create Partner account at [shopify.com/partners](https://www.shopify.com/partners)
+- [ ] Create Development Store (Settings → Stores → Add store)
+- [ ] Create a Custom App (Settings → Apps and sales channels → Develop apps)
+- [ ] Configure API scopes: `read_orders`, `read_products`, `read_customers`, `read_inventory`
+- [ ] Install app to generate Access Token
+- [ ] Store credentials in Azure Key Vault:
+  - `SHOPIFY_STORE_URL` (e.g., `your-store.myshopify.com`)
+  - `SHOPIFY_ACCESS_TOKEN`
+  - `SHOPIFY_WEBHOOK_SECRET`
+- [ ] Configure webhooks for event-driven architecture:
+  - `orders/create`, `orders/updated`, `orders/fulfilled`
+  - `inventory_levels/update`
+  - `customers/create`, `customers/update`
+
+**Webhook Configuration:**
+
+| Event | Endpoint | Purpose |
+|-------|----------|---------|
+| `orders/create` | `/webhooks/shopify/orders` | Trigger order confirmation flow |
+| `orders/updated` | `/webhooks/shopify/orders` | Update order status in conversations |
+| `orders/fulfilled` | `/webhooks/shopify/orders` | Notify customer of shipment |
+| `inventory_levels/update` | `/webhooks/shopify/inventory` | Update product availability |
+
+**Important Licensing Notes:**
+- API access is free with no per-call charges
+- Rate limits are enforced (throttling, not billing)
+- Must comply with [Shopify API Terms](https://www.shopify.com/legal/api-terms)
+- Customer data must be handled per Shopify's privacy requirements
+- App must be listed in Shopify App Store for production (unless private/custom app)
+
+**Development vs. Production:**
+
+| Environment | Store Type | Cost | Notes |
+|-------------|-----------|------|-------|
+| Development | Development Store | $0 | Unlimited, cannot process real payments |
+| Testing | Development Store | $0 | Use test data, fake orders |
+| Production | Live Merchant Store | Varies by merchant | Requires merchant installation |
+
+**For This Project (Phase 4-5):**
+- Use Development Store for all testing and demos
+- No merchant store required (educational project)
+- If deploying for real merchant: they provide their own Shopify store
 
 ---
 
@@ -581,15 +651,28 @@ This section documents all licenses and entitlements required for Phase 5 deploy
 
 ### Third-Party Service Pricing
 
-#### Shopify Partner Program
-| Feature | Free Tier | Paid Tier |
-|---------|-----------|-----------|
-| Development stores | Unlimited | N/A |
-| API calls | Rate-limited (1000 GraphQL points/min) | Same |
-| Webhooks | Included | Included |
-| Cost | **$0** | N/A |
+#### Shopify Partner Program & API Access
+| Feature | Free Tier (Partner Program) | Notes |
+|---------|----------------------------|-------|
+| Development stores | Unlimited | For building, testing, demos |
+| Admin API (GraphQL) | 1,000 cost points/min | Per-app per-store |
+| Admin API (REST) | 40 requests/sec | Leaky bucket algorithm |
+| Storefront API | 1,000 requests/min | Public queries |
+| Partner API | 4 requests/sec | Partner dashboard data |
+| Webhooks | Unlimited subscriptions | Per-topic per-store |
+| Cost | **$0** | No per-call charges |
 
-*Source: [Shopify Partner Program](https://www.shopify.com/partners)*
+**Production Merchant Stores (if deploying for real clients):**
+| Shopify Plan | Monthly Cost | API Access | Notes |
+|--------------|--------------|------------|-------|
+| Basic | $39 | Standard limits | Small businesses |
+| Shopify | $105 | Standard limits | Growing businesses |
+| Advanced | $399 | Higher limits | Scaling businesses |
+| Plus | $2,000+ | Highest limits | Enterprise |
+
+*Note: For this educational project, only Development Store (free) is needed.*
+
+*Source: [Shopify Partner Program](https://www.shopify.com/partners), [Shopify API Limits](https://shopify.dev/docs/api/usage/limits)*
 
 #### Zendesk
 | Plan | Monthly Cost (per agent) | Sandbox | API Rate Limit |
