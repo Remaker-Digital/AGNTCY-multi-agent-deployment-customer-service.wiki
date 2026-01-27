@@ -10,21 +10,38 @@
 
 ---
 
+## Quick Reference: Sign-Up URLs
+
+> **All source-of-record sign-up pages for Phase 5 deployment:**
+
+| Service | Sign-Up URL | API Key Location | Free Tier |
+|---------|-------------|------------------|-----------|
+| **Azure Subscription** | [azure.microsoft.com/free](https://azure.microsoft.com/free) | Portal → Resource → Keys | $200 credit |
+| **Azure OpenAI** | [portal.azure.com](https://portal.azure.com) + [aka.ms/oai/access](https://aka.ms/oai/access) | Portal → OpenAI → Keys and Endpoint | Pay-per-token |
+| **Azure DevOps** | [dev.azure.com](https://dev.azure.com) | Project → Settings → Service connections | Free (5 users) |
+| **Shopify Partners** | [shopify.com/partners](https://www.shopify.com/partners) | Partner Dashboard → Apps → API credentials | Free |
+| **Zendesk** | [zendesk.com/register](https://www.zendesk.com/register) | Admin → APIs → Zendesk API | 14-day trial |
+| **Mailchimp** | [mailchimp.com/signup](https://mailchimp.com/signup/) | Account → Extras → API keys | 250 contacts |
+| **Google Analytics** | [analytics.google.com](https://analytics.google.com) | [console.cloud.google.com](https://console.cloud.google.com) → IAM → Service Accounts | Free |
+
+---
+
 ## Table of Contents
 
-1. [Executive Summary](#executive-summary)
-2. [Required Accounts & Subscriptions](#required-accounts--subscriptions)
-3. [Licensing Summary](#licensing-summary)
-4. [Current Pricing Reference](#current-pricing-reference)
-5. [Cost Breakdown by Category](#cost-breakdown-by-category)
-6. [Cost Scaling Analysis](#cost-scaling-analysis)
-7. [Usage Growth Projections](#usage-growth-projections)
-8. [Configuration Options & Trade-offs](#configuration-options--trade-offs)
-9. [Cost Optimization Strategies](#cost-optimization-strategies)
-10. [Monitoring & Alerts](#monitoring--alerts)
-11. [Cost Projection Calculator](#cost-projection-calculator)
-12. [Risk Factors & Contingencies](#risk-factors--contingencies)
-13. [Post Phase 5 Optimization Roadmap](#post-phase-5-optimization-roadmap)
+1. [Quick Reference: Sign-Up URLs](#quick-reference-sign-up-urls)
+2. [Executive Summary](#executive-summary)
+3. [Required Accounts & Subscriptions](#required-accounts--subscriptions)
+4. [Licensing Summary](#licensing-summary)
+5. [Current Pricing Reference](#current-pricing-reference)
+6. [Cost Breakdown by Category](#cost-breakdown-by-category)
+7. [Cost Scaling Analysis](#cost-scaling-analysis)
+8. [Usage Growth Projections](#usage-growth-projections)
+9. [Configuration Options & Trade-offs](#configuration-options--trade-offs)
+10. [Cost Optimization Strategies](#cost-optimization-strategies)
+11. [Monitoring & Alerts](#monitoring--alerts)
+12. [Cost Projection Calculator](#cost-projection-calculator)
+13. [Risk Factors & Contingencies](#risk-factors--contingencies)
+14. [Post Phase 5 Optimization Roadmap](#post-phase-5-optimization-roadmap)
 
 ---
 
