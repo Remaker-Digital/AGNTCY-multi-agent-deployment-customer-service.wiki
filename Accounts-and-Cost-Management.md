@@ -2,7 +2,7 @@
 
 **Purpose:** Complete guide to accounts required for Phase 5 production deployment, with detailed cost analysis, scaling projections, and optimization strategies.
 
-**Last Updated:** 2026-01-25
+**Last Updated:** 2026-01-26
 
 **Audience:** Technical operators and managers responsible for predicting and managing cloud costs.
 
@@ -14,14 +14,17 @@
 
 1. [Executive Summary](#executive-summary)
 2. [Required Accounts & Subscriptions](#required-accounts--subscriptions)
-3. [Cost Breakdown by Category](#cost-breakdown-by-category)
-4. [Cost Scaling Analysis](#cost-scaling-analysis)
-5. [Configuration Options & Trade-offs](#configuration-options--trade-offs)
-6. [Cost Optimization Strategies](#cost-optimization-strategies)
-7. [Monitoring & Alerts](#monitoring--alerts)
-8. [Cost Projection Calculator](#cost-projection-calculator)
-9. [Risk Factors & Contingencies](#risk-factors--contingencies)
-10. [Post Phase 5 Optimization Roadmap](#post-phase-5-optimization-roadmap)
+3. [Licensing Summary](#licensing-summary)
+4. [Current Pricing Reference](#current-pricing-reference)
+5. [Cost Breakdown by Category](#cost-breakdown-by-category)
+6. [Cost Scaling Analysis](#cost-scaling-analysis)
+7. [Usage Growth Projections](#usage-growth-projections)
+8. [Configuration Options & Trade-offs](#configuration-options--trade-offs)
+9. [Cost Optimization Strategies](#cost-optimization-strategies)
+10. [Monitoring & Alerts](#monitoring--alerts)
+11. [Cost Projection Calculator](#cost-projection-calculator)
+12. [Risk Factors & Contingencies](#risk-factors--contingencies)
+13. [Post Phase 5 Optimization Roadmap](#post-phase-5-optimization-roadmap)
 
 ---
 
@@ -442,6 +445,282 @@ Total: ~$0.90/day = ~$27/month
 | **OWASP ZAP** | Open Source | Web security scanning | $0 |
 | **git-secrets** | Open Source | Pre-commit secret detection | $0 |
 | **detect-secrets** | Open Source | Secret scanning | $0 |
+
+---
+
+## Licensing Summary
+
+### Complete License Inventory
+
+This section documents all licenses and entitlements required for Phase 5 deployment.
+
+#### Open Source Components (Free, No Commercial Restrictions)
+
+| Component | License | Commercial Use | Notes |
+|-----------|---------|----------------|-------|
+| **Python 3.12+** | PSF License | ✅ Unlimited | Python Software Foundation License |
+| **FastAPI** | MIT License | ✅ Unlimited | Web framework for mock APIs |
+| **pytest** | MIT License | ✅ Unlimited | Testing framework |
+| **OpenTelemetry** | Apache 2.0 | ✅ Unlimited | Observability instrumentation |
+| **NATS Server** | Apache 2.0 | ✅ Unlimited | Event messaging |
+| **Locust** | MIT License | ✅ Unlimited | Load testing |
+| **Playwright** | Apache 2.0 | ✅ Unlimited | Browser automation |
+
+#### Source-Available (Commercial Restrictions Apply)
+
+| Component | License | Commercial Use | Notes |
+|-----------|---------|----------------|-------|
+| **Terraform** | BSL 1.1 (BUSL) | ✅ Allowed* | *Cannot compete with HashiCorp Cloud. Allowed for internal IaC. HashiCorp announced OSS discontinuation after July 2025. Consider [OpenTofu](https://opentofu.org/) fork (MPL 2.0) as alternative. |
+| **AGNTCY SDK** | Proprietary | ⚠️ Check License | Verify current license at [agntcy.dev](https://agntcy.dev). Commercial terms may apply. |
+
+#### Commercial Subscriptions Required
+
+| Component | License Type | Tier Required | Monthly Cost | Notes |
+|-----------|-------------|---------------|--------------|-------|
+| **Azure Subscription** | Pay-As-You-Go | Standard | ~$260-320 | All Azure services |
+| **Azure OpenAI** | Azure AI Services Agreement | Standard | ~$48-62 | Within Azure subscription |
+| **Docker Desktop** | Docker Subscription | Personal (Free) | $0 | Free for <250 employees AND <$10M revenue. Otherwise $9-21/user/month required. |
+
+#### Third-Party API Accounts
+
+| Service | Account Type | Tier | Monthly Cost | API Limits |
+|---------|-------------|------|--------------|------------|
+| **Shopify** | Partner Program | Development Store | $0 | 1,000 GraphQL points/min, 40 REST calls/sec |
+| **Zendesk** | Sandbox/Trial | Developer | $0 | 10 requests/second. Sandbox unlimited, Trial 14 days. |
+| **Mailchimp** | Marketing | Free Plan | $0 | 250 contacts (Feb 2026+), 500 sends/month |
+| **Google Analytics 4** | Standard | Free | $0 | 50,000 requests/project/day, 10 queries/sec/IP |
+
+#### Development Tools (Free)
+
+| Tool | License | Notes |
+|------|---------|-------|
+| **VS Code** | MIT License | Free and open source |
+| **Azure CLI** | MIT License | Free |
+| **GitHub CLI** | MIT License | Free |
+| **git-secrets** | Apache 2.0 | Pre-commit hook |
+| **Dependabot** | GitHub Feature | Free with GitHub |
+| **OWASP ZAP** | Apache 2.0 | Security scanning |
+
+### License Compliance Checklist
+
+- [ ] Verify Docker Desktop license eligibility (<250 employees AND <$10M revenue)
+- [ ] Review AGNTCY SDK license terms for commercial deployment
+- [ ] If using Terraform 1.6+, confirm BSL 1.1 compliance (no competing cloud service)
+- [ ] Ensure Zendesk Sandbox account (not Trial) for long-term testing
+- [ ] Confirm Mailchimp free plan meets contact limits (250 contacts)
+
+---
+
+## Current Pricing Reference
+
+**Pricing as of:** January 2026 (verify at official sources before deployment)
+
+### Azure OpenAI Service
+
+| Model | Input (per 1M tokens) | Output (per 1M tokens) | Use Case |
+|-------|----------------------|------------------------|----------|
+| **GPT-4o** | $2.50 | $10.00 | Response generation |
+| **GPT-4o (Batch)** | $1.25 | $5.00 | Batch processing |
+| **GPT-4o-mini** | $0.15 | $0.60 | Intent, validation, critic |
+| **text-embedding-3-large** | $0.13 | N/A | RAG embeddings |
+
+*Source: [Azure OpenAI Pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/)*
+
+**Provisioned Throughput Units (PTU):**
+- GPT-4o-mini: $1/hour ($260/month minimum)
+- PTU recommended only for >$500/month token usage
+
+### Azure Container Instances
+
+| Resource | Price | Unit | Notes |
+|----------|-------|------|-------|
+| **vCPU** | $0.0000125 | per second | ~$0.045/hour, ~$32.85/month continuous |
+| **Memory** | $0.0000125 | per GB/second | ~$0.045/GB/hour |
+| **Windows** | Additional charge | per second | Linux recommended |
+
+*Source: [Azure Container Instances Pricing](https://azure.microsoft.com/en-us/pricing/details/container-instances/)*
+
+**Per-Agent Monthly Estimate (Linux):**
+| Size | vCPU | Memory | 24/7 Cost | With 16hr/day Shutdown |
+|------|------|--------|-----------|------------------------|
+| Small | 0.5 | 1 GB | $16.50 | $11.00 |
+| Standard | 1.0 | 2 GB | $33.00 | $22.00 |
+| Large | 2.0 | 4 GB | $66.00 | $44.00 |
+
+### Azure Cosmos DB (Serverless)
+
+| Component | Price | Notes |
+|-----------|-------|-------|
+| **Request Units** | $0.25 per 1M RUs | No minimum, pay-per-request |
+| **Storage** | $0.25/GB/month | Data + index storage |
+| **Continuous Backup** | Included | Point-in-time restore |
+
+*Source: [Azure Cosmos DB Pricing](https://azure.microsoft.com/en-us/pricing/details/cosmos-db/)*
+
+**Estimated Monthly Cost by RU Usage:**
+| Avg RU/s | Monthly RUs | Cost |
+|----------|-------------|------|
+| 10 | 26M | $6.50 |
+| 50 | 130M | $32.50 |
+| 100 | 259M | $64.75 |
+| 400 | 1,036M | $259.00 |
+
+*Break-even with provisioned (400 RU/s): ~$24/month. Use serverless if avg <100 RU/s.*
+
+### Azure Monitor & Application Insights
+
+| Component | Price | Notes |
+|-----------|-------|-------|
+| **Log ingestion** | $2.30/GB | Pay-as-you-go |
+| **Log retention** | First 31 days free, then $0.10/GB/month | |
+| **Commitment tier (100 GB/day)** | 30% discount | Not recommended for this project |
+| **Alert rules** | $0.10/rule/month | |
+| **Sampling** | Reduces cost proportionally | 50% sample = 50% cost |
+
+*Source: [Azure Monitor Pricing](https://azure.microsoft.com/en-us/pricing/details/monitor/)*
+
+### Third-Party Service Pricing
+
+#### Shopify Partner Program
+| Feature | Free Tier | Paid Tier |
+|---------|-----------|-----------|
+| Development stores | Unlimited | N/A |
+| API calls | Rate-limited (1000 GraphQL points/min) | Same |
+| Webhooks | Included | Included |
+| Cost | **$0** | N/A |
+
+*Source: [Shopify Partner Program](https://www.shopify.com/partners)*
+
+#### Zendesk
+| Plan | Monthly Cost (per agent) | Sandbox | API Rate Limit |
+|------|-------------------------|---------|----------------|
+| **Sandbox** | $0 | ✅ Unlimited | 10 req/sec |
+| Trial | $0 (14 days) | ❌ | 10 req/sec |
+| Team | $19 | ❌ | 10 req/sec |
+| Professional | $55 | Standard | 10 req/sec |
+| Enterprise | $115+ | Premium | 10 req/sec |
+
+*Source: [Zendesk Pricing](https://www.zendesk.com/pricing/)*
+
+**Recommendation:** Request Sandbox account from Zendesk Partner Program. If unavailable, Team plan ($19) fits budget.
+
+#### Mailchimp (Effective February 2026)
+| Plan | Contacts | Monthly Sends | Automation | Cost |
+|------|----------|---------------|------------|------|
+| **Free** | 250 | 500 | ❌ | $0 |
+| Essentials | 500+ | 5,000+ | ✅ | $13+ |
+| Standard | 500+ | 6,000+ | ✅ | $20+ |
+
+*Source: [Mailchimp Pricing](https://mailchimp.com/pricing/)*
+
+**Note:** Free plan limits dropped significantly in Feb 2026. If >250 contacts needed, budget $13-20/month.
+
+#### Google Analytics 4
+| Component | Free Tier | GA4 360 |
+|-----------|-----------|---------|
+| API requests/project/day | 50,000 | ~500,000 |
+| Queries/sec/IP | 10 | Higher |
+| Properties | Unlimited | Unlimited |
+| Cost | **$0** | ~$150,000/year |
+
+*Source: [GA4 API Quotas](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas)*
+
+#### Docker Desktop
+| Tier | Price | Requirements |
+|------|-------|--------------|
+| **Personal** | $0 | <250 employees AND <$10M revenue |
+| Pro | $9/user/month | Individuals or small teams |
+| Team | $15/user/month | Teams with shared resources |
+| Business | $21/user/month | Enterprise features, SSO |
+
+*Source: [Docker Pricing](https://www.docker.com/pricing/)*
+
+**Note:** If your organization exceeds 250 employees OR $10M revenue, Docker Desktop requires a paid subscription ($9-21/user/month).
+
+---
+
+## Usage Growth Projections
+
+### Baseline Assumptions (Phase 5 Launch)
+
+| Metric | Month 1 | Month 3 | Month 6 | Month 12 |
+|--------|---------|---------|---------|----------|
+| Daily conversations | 100 | 300 | 700 | 1,500 |
+| Monthly conversations | 3,000 | 9,000 | 21,000 | 45,000 |
+| Avg tokens/conversation | 1,200 | 1,100 | 1,000 | 900 |
+| Monthly tokens (M) | 3.6 | 9.9 | 21.0 | 40.5 |
+| Cosmos DB RU/s (avg) | 15 | 40 | 80 | 150 |
+| Log ingestion (GB/day) | 0.3 | 0.6 | 1.2 | 2.0 |
+
+### Projected Monthly Costs by Growth Stage
+
+```
+Cost Projection: Phase 5 Launch through Month 12
+
+$700 ┤                                              ╭── M12: $580
+     │                                           ╭──╯   (over budget)
+$600 ┤                                        ╭──╯
+     │                                     ╭──╯
+$500 ┤                                  ╭──╯
+     │                               ╭──╯
+$400 ┤                            ╭──╯
+     ├────────────────────────────╯─────────────── Budget: $360
+$350 ┤                    ╭────────╯
+$300 ┤              ╭─────╯
+     │           ╭──╯
+$250 ┤        ╭──╯
+     │     ╭──╯
+$200 ┤──╭──╯
+     │ ╭╯
+$150 ┼─┴──┼────┼────┼────┼────┼────┼────┼────┼────┼────┼───
+        M1   M2   M3   M4   M5   M6   M7   M8   M9  M10  M12
+```
+
+| Month | Conversations/day | AI Cost | Compute | Data | Monitor | **Total** | Status |
+|-------|-------------------|---------|---------|------|---------|-----------|--------|
+| 1 | 100 | $25 | $65 | $25 | $20 | **$210** | ✅ Under budget |
+| 2 | 150 | $32 | $70 | $28 | $22 | **$245** | ✅ Under budget |
+| 3 | 300 | $48 | $80 | $35 | $28 | **$295** | ✅ Under budget |
+| 4 | 400 | $58 | $85 | $40 | $32 | **$330** | ✅ Under budget |
+| 5 | 500 | $68 | $90 | $45 | $35 | **$355** | ⚠️ Near limit |
+| 6 | 700 | $88 | $100 | $55 | $42 | **$410** | ❌ Over budget |
+| 9 | 1,000 | $115 | $120 | $70 | $55 | **$495** | ❌ Optimize needed |
+| 12 | 1,500 | $155 | $150 | $90 | $70 | **$580** | ❌ Optimize needed |
+
+### Cost Mitigation Triggers
+
+| Trigger | Threshold | Action | Expected Savings |
+|---------|-----------|--------|------------------|
+| **Monthly cost >$300** | ~400 conv/day | Enable response caching | 15-25% AI cost |
+| **Monthly cost >$330** | ~500 conv/day | Reduce container sizes, night shutdown | 20-30% compute |
+| **Monthly cost >$360** | ~600 conv/day | Switch GPT-4o → GPT-4o-mini for responses | 50-70% AI cost |
+| **Monthly cost >$400** | ~800 conv/day | Implement aggressive caching, merge agents | 30-40% total |
+
+### Break-Even Analysis: When to Optimize
+
+| Optimization | Implementation Cost | Monthly Savings | Break-even |
+|--------------|---------------------|-----------------|------------|
+| Response caching (Redis) | 8-16 hours dev | $15-30 | 2-3 months |
+| Night shutdown automation | 4-8 hours dev | $20-35 | 1-2 months |
+| Model downgrade (4o → mini) | 2-4 hours testing | $30-60 | Immediate |
+| Agent consolidation | 16-24 hours dev | $25-40 | 3-4 months |
+
+### Seasonal Adjustments
+
+E-commerce traffic varies seasonally. Plan for these multipliers:
+
+| Period | Traffic Multiplier | Cost Impact |
+|--------|-------------------|-------------|
+| January-February | 0.7x | -15-20% |
+| March-October | 1.0x (baseline) | 0% |
+| November (pre-holiday) | 1.5x | +25-35% |
+| December (holiday peak) | 2.0-2.5x | +50-80% |
+
+**Holiday Season Warning:** At 2x baseline traffic, monthly cost could reach $500-650. Plan for:
+1. Temporary budget increase ($450-500)
+2. Aggressive caching during peak
+3. Model downgrade if needed
+4. Auto-scale limits to prevent runaway costs
 
 ---
 
@@ -993,10 +1272,27 @@ Optimized: $200-250/month
 
 ---
 
-**Document Status:** ✅ Complete
-**Last Updated:** 2026-01-25
+**Document Status:** ✅ Complete (Extended with licensing and growth projections)
+**Last Updated:** 2026-01-26
 **Maintained By:** Project Team
 **Next Review:** After Phase 5 deployment
+
+---
+
+## Pricing Sources
+
+All pricing information sourced from official documentation (January 2026). Verify before deployment:
+
+- [Azure OpenAI Pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/)
+- [Azure Container Instances Pricing](https://azure.microsoft.com/en-us/pricing/details/container-instances/)
+- [Azure Cosmos DB Pricing](https://azure.microsoft.com/en-us/pricing/details/cosmos-db/)
+- [Azure Monitor Pricing](https://azure.microsoft.com/en-us/pricing/details/monitor/)
+- [Shopify Partner Program](https://www.shopify.com/partners)
+- [Zendesk Pricing](https://www.zendesk.com/pricing/)
+- [Mailchimp Pricing](https://mailchimp.com/pricing/)
+- [Google Analytics Data API Quotas](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas)
+- [Docker Pricing](https://www.docker.com/pricing/)
+- [HashiCorp Terraform License FAQ](https://www.hashicorp.com/en/license-faq)
 
 ---
 
