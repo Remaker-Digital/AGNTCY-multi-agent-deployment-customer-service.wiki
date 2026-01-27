@@ -2,12 +2,21 @@
 
 - [Home](Home)
 - [Architecture](Architecture)
+- [UCP Integration Guide](UCP-Integration-Guide)
 - [Accounts & Cost Management](Accounts-and-Cost-Management)
+- [Dev/Test Console](Dev-Test-Console)
 - [Getting Started](Getting-Started)
 - [Agent Development](Agent-Development)
 - [Deployment](Deployment)
 - [API Reference](API-Reference)
 - [Troubleshooting](Troubleshooting)
+
+### Phase 4 Status
+
+- **Infrastructure:** ✅ Deployed
+- **Azure OpenAI:** ✅ Integrated
+- **PII Tokenization:** ✅ Complete
+- **Containers:** 8/8 Running
 
 ### Operations
 
