@@ -7,6 +7,7 @@
 - [Model Context Protocol](Model-Context-Protocol)
 - [UCP Integration Guide](UCP-Integration-Guide)
 - [Merchant Content Management](Merchant-Content-Management)
+- [Competitive Analysis](Competitive-Analysis)
 - [Accounts & Cost Management](Accounts-and-Cost-Management)
 - [Dev/Test Console](Dev-Test-Console)
 
