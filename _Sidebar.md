@@ -6,6 +6,7 @@
 - [Scalability](Scalability)
 - [Model Context Protocol](Model-Context-Protocol)
 - [UCP Integration Guide](UCP-Integration-Guide)
+- [Merchant Content Management](Merchant-Content-Management)
 - [Accounts & Cost Management](Accounts-and-Cost-Management)
 - [Dev/Test Console](Dev-Test-Console)
 
@@ -36,6 +37,14 @@
 - [SLIM Transport](Model-Context-Protocol#transport-layer-slim-protocol)
 - [UCP Commerce](UCP-Integration-Guide)
 - [A2A vs MCP](Model-Context-Protocol#protocol-strategy)
+
+### Content Management
+
+- [RAG Overview](Merchant-Content-Management#overview)
+- [Content Format](Merchant-Content-Management#content-format)
+- [Ingestion Tool](Merchant-Content-Management#content-ingestion-tool)
+- [Optimization](Merchant-Content-Management#optimization-best-practices)
+- [Testing](Merchant-Content-Management#testing-and-validation)
 
 ### Project Management
 
