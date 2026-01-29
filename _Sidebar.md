@@ -4,6 +4,8 @@
 - [Overview](Overview)
 - [Architecture](Architecture)
 - [Scalability](Scalability)
+- [Chat Widget Integration](Chat-Widget-Integration)
+- [Operations Dashboard](Operations-Dashboard)
 - [Model Context Protocol](Model-Context-Protocol)
 - [UCP Integration Guide](UCP-Integration-Guide)
 - [Merchant Content Management](Merchant-Content-Management)
@@ -11,18 +13,19 @@
 - [Accounts & Cost Management](Accounts-and-Cost-Management)
 - [Dev/Test Console](Dev-Test-Console)
 
-### Phase 5 Status
+### Phase 6 Status ✅
 
-- **Infrastructure:** ✅ Deployed
-- **Azure OpenAI:** ✅ Integrated
-- **Auto-Scaling:** ✅ Implemented
+- **Tests:** 1,178 (85% coverage)
+- **Channels:** Web widget + WhatsApp
+- **Model Router:** Azure + Anthropic
 - **Containers:** 9/9 Running
+- **Daily Users:** 10,000 capacity
 
 ### Roadmap
 
-- [Phase 6: Channels & Auth](https://github.com/Remaker-Digital/AGNTCY-muti-agent-deployment-customer-service/issues?q=label%3A%22phase%3A+phase-6%22)
 - [Phase 7: Platform Expansion](https://github.com/Remaker-Digital/AGNTCY-muti-agent-deployment-customer-service/issues?q=label%3A%22phase%3A+phase-7%22)
 - [Phase 8: Commerce & Voice](https://github.com/Remaker-Digital/AGNTCY-muti-agent-deployment-customer-service/issues?q=label%3A%22phase%3A+phase-8%22)
+- [Phase 9: Channel Completion](https://github.com/Remaker-Digital/AGNTCY-muti-agent-deployment-customer-service/issues?q=label%3A%22phase%3A+phase-9%22)
 
 ### Operations
 
